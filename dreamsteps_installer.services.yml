@@ -1,0 +1,12 @@
+services:
+  dreamsteps_installer.template_module_installer:
+    class: Drupal\dreamsteps_installer\Service\TemplateModuleInstaller
+    arguments:
+      - '@module_installer'
+      - '@module_handler'
+      - '@messenger'
+      - '@logger.channel.dreamsteps_installer'
+
+  logger.channel.dreamsteps_installer:
+    parent: logger.channel_base
+    arguments: ['dreamsteps_installer']

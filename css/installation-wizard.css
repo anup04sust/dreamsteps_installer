@@ -1,0 +1,755 @@
+/**
+ * @file
+ * Styles for the dreamSteps Installation Wizard.
+ */
+
+/* Hide default page title for installer pages */
+body.dreamsteps-installer-page .page-title,
+body.dreamsteps-installer-page h1.page-title,
+body.dreamsteps-installer-page .region-content > h1 {
+  display: none !important;
+}
+
+/* Wizard container */
+.ds-wizard-container {
+  max-width: 100%;
+  margin: 2rem auto;
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+}
+
+/* Wizard logo/header */
+.ds-wizard-logo {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: #fff;
+  padding: 2rem;
+  text-align: center;
+  font-family: 'Michroma', sans-serif;
+}
+
+.ds-wizard-logo h1 {
+  margin: 0;
+  font-size: 2.5rem;
+  font-weight: 400;
+  letter-spacing: 2px;
+}
+
+.ds-tagline {
+  font-size: 0.9rem;
+  opacity: 0.9;
+  margin-top: 0.5rem;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  letter-spacing: 1px;
+}
+
+/* Step indicator */
+.ds-step-indicator {
+  display: flex;
+  justify-content: space-between;
+  padding: 2rem 2rem 1rem;
+  position: relative;
+  background: #f8f9fa;
+}
+
+.ds-step-indicator::before {
+  content: '';
+  position: absolute;
+  top: 3.5rem;
+  left: 10%;
+  right: 10%;
+  height: 2px;
+  background: #e0e0e0;
+  z-index: 1;
+}
+
+.ds-step {
+  flex: 1;
+  text-align: center;
+  position: relative;
+  z-index: 2;
+}
+
+.ds-step-number {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #fff;
+  border: 2px solid #e0e0e0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  color: #999;
+  margin-bottom: 0.5rem;
+  transition: all 0.3s ease;
+}
+
+.ds-step-label {
+  font-size: 0.85rem;
+  color: #666;
+  font-weight: 500;
+}
+
+.ds-step.active .ds-step-number {
+  background: #ff6b35;
+  border-color: #ff6b35;
+  color: #fff;
+  transform: scale(1.1);
+}
+
+.ds-step.active .ds-step-label {
+  color: #ff6b35;
+  font-weight: 600;
+}
+
+.ds-step.completed .ds-step-number {
+  background: #28a745;
+  border-color: #28a745;
+  color: #fff;
+}
+
+.ds-step.completed .ds-step-number::before {
+  content: '✓';
+}
+
+.ds-step.completed .ds-step-label {
+  color: #28a745;
+}
+
+/* Wizard content */
+.ds-wizard-header {
+  padding: 2rem 2rem 1rem;
+}
+
+.ds-wizard-header h2 {
+  margin: 0 0 0.5rem;
+  color: #333;
+  font-size: 1.75rem;
+}
+
+.ds-wizard-header p {
+  margin: 0;
+  color: #666;
+  font-size: 1rem;
+}
+
+/* Wizard sections */
+.ds-wizard-section {
+  margin: 1.5rem 2rem;
+  padding: 1.5rem;
+  background: #f8f9fa;
+  border-radius: 6px;
+  border-left: 4px solid #667eea;
+}
+
+.ds-wizard-section h3 {
+  margin: 0 0 1rem;
+  color: #333;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.ds-wizard-section p {
+  margin: 0 0 0.75rem;
+  color: #555;
+}
+
+.ds-wizard-section ul {
+  margin: 0.5rem 0 0;
+  padding-left: 1.5rem;
+  list-style-type: disc;
+}
+
+.ds-wizard-section ul li {
+  margin: 0.5rem 0;
+  color: #444;
+  line-height: 1.5;
+}
+
+/* Media info sections */
+.media-info-container {
+  margin: 1.5rem 2rem;
+}
+
+.media-info {
+  padding: 1.5rem;
+  background: #f8f9fa;
+  border-radius: 6px;
+  border-left: 4px solid #667eea;
+}
+
+.media-info h3 {
+  margin: 0 0 1rem;
+  color: #333;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.media-info p {
+  margin: 0 0 0.75rem;
+  color: #555;
+}
+
+.media-info ul {
+  margin: 0.5rem 0 0;
+  padding-left: 1.5rem;
+  list-style-type: disc;
+}
+
+.media-info ul li {
+  margin: 0.5rem 0;
+  color: #444;
+  line-height: 1.5;
+}
+
+/* Layout options info */
+.layout-options-info {
+  margin: 1.5rem 0;
+  padding: 1.5rem;
+  background: #f8f9fa;
+  border-radius: 6px;
+  border-left: 4px solid #667eea;
+}
+
+.layout-option-desc {
+  margin: 0.75rem 0;
+  padding: 0.5rem 0;
+  color: #555;
+  line-height: 1.6;
+}
+
+.layout-option-desc strong {
+  color: #333;
+  display: inline-block;
+  min-width: 150px;
+}
+
+/* Form elements */
+.ds-wizard-container .form-item {
+  margin: 1.5rem 2rem;
+}
+
+.ds-wizard-container .form-radios {
+  margin: 1rem 0;
+}
+
+.ds-wizard-container .form-type-radio {
+  margin: 0.5rem 0;
+  padding: 0;
+  display: flex;
+  align-items: center;
+}
+
+.ds-wizard-container .form-type-radio input[type="radio"] {
+  margin: 0 0.75rem 0 0;
+  width: 18px;
+  height: 18px;
+  cursor: pointer;
+}
+
+.ds-wizard-container .form-type-radio label {
+  margin: 0;
+  padding: 0;
+  font-weight: 400;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.ds-wizard-container .form-type-radio input[type="radio"]:checked + label {
+  color: #667eea;
+  font-weight: 600;
+}
+
+.ds-wizard-container .form-type-radio:hover label {
+  color: #667eea;
+}
+
+.ds-wizard-container label {
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 0.5rem;
+  display: block;
+}
+
+.ds-wizard-container select,
+.ds-wizard-container input[type="text"],
+.ds-wizard-container input[type="email"] {
+  width: 100%;
+  padding: 0.75rem;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-size: 1rem;
+}
+
+.ds-wizard-container select:focus,
+.ds-wizard-container input:focus {
+  outline: none;
+  border-color: #667eea;
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+/* Template categories */
+.ds-template-categories {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 1rem;
+  margin: 1.5rem 2rem;
+}
+
+.ds-category-card {
+  padding: 1.5rem;
+  border: 2px solid #e0e0e0;
+  border-radius: 8px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.ds-category-card:hover {
+  border-color: #667eea;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.ds-category-card.selected {
+  border-color: #667eea;
+  background: #f0f4ff;
+}
+
+/* Template preview */
+.template-preview,
+.ds-template-preview,
+#template-preview {
+  margin: 1.5rem 2rem;
+  padding: 1rem;
+  background: #f8f9fa;
+  border-radius: 8px;
+  text-align: center;
+  min-height: 200px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.template-preview img,
+.ds-template-preview img,
+#template-preview img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 4px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Actions */
+.ds-wizard-container .form-actions {
+  padding: 1.5rem 2rem;
+  background: #f8f9fa;
+  border-top: 1px solid #e0e0e0;
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.ds-wizard-container button,
+.ds-wizard-container input[type="submit"] {
+  padding: 0.75rem 2rem;
+  border: none;
+  border-radius: 4px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.ds-wizard-container button[type="submit"],
+.ds-wizard-container input[type="submit"] {
+  background: #667eea;
+  color: #fff;
+}
+
+.ds-wizard-container button[type="submit"]:hover,
+.ds-wizard-container input[type="submit"]:hover {
+  background: #5568d3;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+}
+
+.ds-wizard-container button[name="previous"] {
+  background: #6c757d;
+  color: #fff;
+}
+
+.ds-wizard-container button[name="previous"]:hover {
+  background: #5a6268;
+}
+
+/* Messages */
+.ds-wizard-container .messages {
+  margin: 1.5rem 2rem;
+  padding: 1rem;
+  border-radius: 4px;
+}
+
+.ds-wizard-container .messages--status {
+  background: #d4edda;
+  border: 1px solid #c3e6cb;
+  color: #155724;
+}
+
+.ds-wizard-container .messages--error {
+  background: #f8d7da;
+  border: 1px solid #f5c6cb;
+  color: #721c24;
+}
+
+/* Launch Installation Wizard button/link styling */
+.action-links a[href*="install-wizard"],
+.button[href*="install-wizard"],
+a.button[href*="install-wizard"] {
+  display: inline-block;
+  padding: 0.75rem 1.5rem;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: #fff !important;
+  text-decoration: none !important;
+  border-radius: 4px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  border: none;
+  box-shadow: 0 2px 8px rgba(102, 126, 234, 0.3);
+}
+
+.action-links a[href*="install-wizard"]:hover,
+.button[href*="install-wizard"]:hover,
+a.button[href*="install-wizard"]:hover {
+  text-decoration: none !important;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+  background: linear-gradient(135deg, #5568d3 0%, #6540a0 100%);
+}
+
+.action-links a[href*="install-wizard"]:focus,
+.button[href*="install-wizard"]:focus,
+a.button[href*="install-wizard"]:focus {
+  text-decoration: none !important;
+  outline: 2px solid #667eea;
+  outline-offset: 2px;
+}
+
+/* Tabs styling */
+.ds-wizard-tabs {
+  margin: 2rem;
+  clear: both;
+}
+
+.ds-wizard-tabs .vertical-tabs {
+  border: 1px solid #e0e0e0;
+  border-radius: 6px;
+  background: #fff;
+  display: flex;
+  min-height: 400px;
+}
+
+.ds-wizard-tabs .vertical-tabs__menu {
+  background: #f8f9fa;
+  border-right: 2px solid #667eea;
+  width: 250px;
+  flex-shrink: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ds-wizard-tabs .vertical-tabs__menu-item {
+  border-bottom: 1px solid #e0e0e0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ds-wizard-tabs .vertical-tabs__menu-item:last-child {
+  border-bottom: none;
+}
+
+.ds-wizard-tabs .vertical-tabs__menu-item a {
+  padding: 1rem 1.5rem;
+  font-weight: 600;
+  color: #555;
+  background: transparent;
+  border-left: 3px solid transparent;
+  transition: all 0.3s ease;
+  display: block;
+  text-decoration: none;
+}
+
+.ds-wizard-tabs .vertical-tabs__menu-item a:hover {
+  background: #fff;
+  color: #667eea;
+  text-decoration: none;
+}
+
+.ds-wizard-tabs .vertical-tabs__menu-item.is-selected a {
+  background: #fff;
+  color: #667eea;
+  border-left-color: #667eea;
+}
+
+
+.ds-wizard-tabs .vertical-tabs__panes {
+  padding: 2rem;
+  background: #fff;
+  flex: 1;
+  margin: 0!important;
+}
+.ds-wizard-tabs .vertical-tabs__panes  .vertical-tabs__item{
+padding: 0 10px;
+}
+.ds-wizard-tabs .vertical-tabs__pane {
+  padding: 0;
+}
+.ds-wizard-tabs  .ds-wizard-section-description{
+  text-align: center;
+}
+
+.ds-wizard-tabs details {
+  border: none;
+  margin: 0;
+}
+
+.ds-wizard-container .vertical-tabs__pane fieldset.form-item{
+  margin: 0 0 1rem;
+}
+.ds-wizard-tabs details summary {
+  display: none;
+}
+
+.ds-wizard-tabs .details-wrapper {
+  padding: 0;
+}
+
+.ds-wizard-tabs .form-checkboxes {
+  margin: 1rem 0;
+}
+.ds-wizard-tabs .vertical-tabs .form-checkboxes {
+  margin: 1rem 0 1rem 2rem;
+}
+.ds-wizard-tabs .form-checkboxes .form-item {
+  margin: 0.75rem 0;
+}
+
+.ds-wizard-tabs .form-checkboxes label {
+  font-weight: 400;
+  color: #444;
+  padding-left: 0.5rem;
+}
+
+.ds-wizard-tabs .form-type-checkbox {
+  display: flex;
+  align-items: flex-start;
+}
+
+.ds-wizard-tabs .form-type-checkbox input[type="checkbox"] {
+  margin-top: 0.25rem;
+}
+
+/* Number inputs and field suffixes */
+.ds-wizard-tabs .form-type-number {
+  display: flex;
+  align-items: center;
+  margin: 1rem 0;
+}
+
+.ds-wizard-tabs .form-type-number label {
+  flex: 0 0 200px;
+  margin: 0 1rem 0 0;
+}
+
+.ds-wizard-tabs .form-type-number input[type="number"] {
+  width: 100px;
+  padding: 0.5rem;
+  border: 1px solid #d1d5da;
+  border-radius: 4px;
+  font-size: 1rem;
+}
+
+.ds-wizard-tabs .form-type-number .field-suffix {
+  margin-left: 0.5rem;
+  color: #666;
+  font-weight: 600;
+}
+
+.ds-wizard-tabs .form-type-number .description {
+  flex: 1;
+  margin: 0 0 0 1rem;
+  font-size: 0.875rem;
+  color: #666;
+}
+
+.ds-wizard-tabs select {
+  padding: 0.5rem;
+  padding-right: 2rem;
+  border: 1px solid #d1d5da;
+  border-radius: 4px;
+  font-size: 1rem;
+  background: #fff;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23333' d='M6 9L1 4h10z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.75rem center;
+  background-size: 12px;
+  max-width: 300px;
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  cursor: pointer;
+}
+
+.ds-wizard-tabs select:hover {
+  border-color: #667eea;
+}
+
+.ds-wizard-tabs select:focus {
+  outline: none;
+  border-color: #667eea;
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+.ds-wizard-tabs h3 {
+  margin: 2rem 0 1rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid #e1e4e8;
+  color: #333;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.ds-wizard-tabs h3:first-child {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: none;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .ds-step-label {
+    font-size: 0.7rem;
+  }
+
+  .ds-step-number {
+    width: 30px;
+    height: 30px;
+    font-size: 0.85rem;
+  }
+
+  .ds-wizard-logo h1 {
+    font-size: 1.75rem;
+  }
+
+  .ds-wizard-tabs .vertical-tabs {
+    flex-direction: column;
+  }
+
+  .ds-wizard-tabs .vertical-tabs__menu {
+    width: 100%;
+    border-right: none;
+    border-bottom: 2px solid #667eea;
+  }
+
+  .ds-wizard-tabs .vertical-tabs__menu-item {
+    border-bottom: none;
+    border-right: 1px solid #e0e0e0;
+    display: inline-block;
+  }
+
+  .ds-wizard-tabs .vertical-tabs__menu-item:last-child {
+    border-right: none;
+  }
+
+  .ds-wizard-tabs .vertical-tabs__menu-item a {
+    border-left: none;
+    border-bottom: 3px solid transparent;
+  }
+
+  .ds-wizard-tabs .vertical-tabs__menu-item.is-selected a {
+    border-left-color: transparent;
+    border-bottom-color: #667eea;
+  }
+}
+
+/* Review & Install Section */
+.ds-review-container {
+  padding: 1.5rem;
+}
+
+.ds-review-section {
+  background: #f8f9fa;
+  border: 1px solid #e0e0e0;
+  border-radius: 6px;
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.ds-review-section:last-of-type {
+  margin-bottom: 1rem;
+}
+
+.ds-review-section h3 {
+  margin: 0 0 1rem 0;
+  font-size: 1.2rem;
+  color: #667eea;
+  padding-bottom: 0.75rem;
+  border-bottom: 2px solid #667eea;
+}
+
+.ds-review-item {
+  display: flex;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.ds-review-item:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.ds-review-item .label {
+  font-weight: 600;
+  color: #333;
+  min-width: 180px;
+  flex-shrink: 0;
+}
+
+.ds-review-item .value {
+  color: #666;
+  flex-grow: 1;
+}
+
+.ds-review-note {
+  background: linear-gradient(135deg, #fff3cd 0%, #ffe69c 100%);
+  border: 1px solid #ffc107;
+  border-radius: 6px;
+  padding: 1rem;
+  margin-top: 1.5rem;
+  color: #856404;
+  line-height: 1.6;
+}
+
+.ds-review-note strong {
+  color: #664d03;
+}
+
+/* Review responsive */
+@media (max-width: 768px) {
+  .ds-review-item {
+    flex-direction: column;
+  }
+
+  .ds-review-item .label {
+    min-width: auto;
+    margin-bottom: 0.25rem;
+  }
+
+  .ds-review-section {
+    padding: 1rem;
+  }
+}

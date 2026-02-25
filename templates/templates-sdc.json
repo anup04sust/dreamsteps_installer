@@ -1,0 +1,871 @@
+{
+  "categories": {
+    "none": {
+      "label": "None (Base Theme)",
+      "description": "Start with the default dreamSteps theme styling",
+      "templates": {
+        "base_theme": {
+          "label": "Base Theme (NEXUSFLOW)",
+          "description": "Empowering businesses with intelligent automation solutions. Transform your workflow and unlock unprecedented productivity.",
+          "preview": "/modules/custom/dreamsteps_installer/templates/previews/dreamstep-default.svg",
+          "features": [
+            "Clean base styling",
+            "Responsive layout",
+            "Base CSS utilities",
+            "Standard Drupal regions"
+          ],
+          "required_modules": {
+            "node": {
+              "label": "Node",
+              "type": "core",
+              "description": "Allows content to be submitted to the site and displayed on pages"
+            },
+            "block": {
+              "label": "Block",
+              "type": "core",
+              "description": "Controls the visual building blocks a page is constructed with"
+            },
+            "menu_ui": {
+              "label": "Menu UI",
+              "type": "core",
+              "description": "Allows administrators to customize the site navigation menu"
+            },
+            "path": {
+              "label": "Path",
+              "type": "core",
+              "description": "Allows users to rename URLs"
+            },
+            "field": {
+              "label": "Field",
+              "type": "core",
+              "description": "Field API to add fields to entities"
+            },
+            "text": {
+              "label": "Text",
+              "type": "core",
+              "description": "Defines simple text field types"
+            },
+            "image": {
+              "label": "Image",
+              "type": "core",
+              "description": "Provides image field types and widgets"
+            },
+            "media": {
+              "label": "Media",
+              "type": "core",
+              "description": "Provides a unified interface for managing media assets"
+            },
+            "canvas": {
+              "label": "Canvas",
+              "type": "contrib",
+              "description": "Provides visual page building capabilities using SDC components"
+            }
+          },
+
+          "content_types": {
+            "page": {
+              "label": "Page",
+              "machine_name": "page",
+              "description": "Standard page content type",
+              "fields": {
+                "field_canvas": {
+                  "type": "component_tree",
+                  "label": "Page Canvas",
+                  "required": false,
+                  "cardinality": 1
+                },
+                "field_content": {
+                  "type": "text_long",
+                  "label": "Content",
+                  "required": false
+                },
+                "field_description": {
+                  "type": "string_long",
+                  "label": "Description",
+                  "required": false
+                },
+                "field_featured_image": {
+                  "type": "entity_reference",
+                  "label": "Featured Image",
+                  "target_type": "media",
+                  "required": false
+                },
+                "field_banner_image": {
+                  "type": "entity_reference",
+                  "label": "Banner Image",
+                  "target_type": "media",
+                  "required": false
+                }
+              }
+            },
+            "blog": {
+              "label": "Blog Post",
+              "machine_name": "blog",
+              "description": "Blog content type",
+              "fields": {
+                "field_content": {
+                  "type": "text_long",
+                  "label": "Content",
+                  "required": false
+                },
+                "field_tags": {
+                  "type": "entity_reference",
+                  "label": "Tags",
+                  "target_type": "taxonomy_term",
+                  "target_bundle": "tags",
+                  "required": false
+                },
+                "field_blog__byline": {
+                  "type": "string_long",
+                  "label": "Byline",
+                  "required": false
+                },
+                "field_featured_image": {
+                  "type": "entity_reference",
+                  "label": "Featured Image",
+                  "target_type": "media",
+                  "required": false
+                }
+              }
+            },
+            "testimonial": {
+              "label": "Testimonial",
+              "machine_name": "testimonial",
+              "description": "Customer testimonials and reviews",
+              "fields": {
+                "field_testimonial_text": {
+                  "type": "text_long",
+                  "label": "Testimonial Quote",
+                  "required": true
+                },
+                "field_author_name": {
+                  "type": "string",
+                  "label": "Author Name",
+                  "required": true
+                },
+                "field_author_title": {
+                  "type": "string",
+                  "label": "Job Title",
+                  "required": false
+                },
+                "field_author_company": {
+                  "type": "string",
+                  "label": "Company",
+                  "required": false
+                },
+                "field_author_photo": {
+                  "type": "entity_reference",
+                  "label": "Author Photo",
+                  "target_type": "media",
+                  "required": false
+                },
+                "field_featured": {
+                  "type": "boolean",
+                  "label": "Featured Testimonial",
+                  "required": false,
+                  "default_value": false
+                }
+              }
+            },
+            "press_release": {
+              "label": "Press Release",
+              "machine_name": "press_release",
+              "description": "Company press releases and media announcements",
+              "fields": {
+                "field_content": {
+                  "type": "text_long",
+                  "label": "Release Content",
+                  "required": true
+                },
+                "field_description": {
+                  "type": "string_long",
+                  "label": "Summary",
+                  "required": true
+                },
+                "field_release_date": {
+                  "type": "datetime",
+                  "label": "Release Date",
+                  "required": true
+                },
+                "field_topics": {
+                  "type": "entity_reference",
+                  "label": "Topics",
+                  "target_type": "taxonomy_term",
+                  "target_bundle": "press_topics",
+                  "required": false,
+                  "cardinality": -1
+                },
+                "field_featured_image": {
+                  "type": "entity_reference",
+                  "label": "Featured Image",
+                  "target_type": "media",
+                  "required": false
+                },
+                "field_contact_name": {
+                  "type": "string",
+                  "label": "Media Contact Name",
+                  "required": true
+                },
+                "field_contact_email": {
+                  "type": "email",
+                  "label": "Media Contact Email",
+                  "required": true
+                },
+                "field_contact_phone": {
+                  "type": "string",
+                  "label": "Media Contact Phone",
+                  "required": false
+                },
+                "field_featured": {
+                  "type": "boolean",
+                  "label": "Featured Release",
+                  "required": false,
+                  "default_value": false
+                }
+              }
+            },
+            "service": {
+              "label": "Service",
+              "machine_name": "service",
+              "description": "Services and offerings provided",
+              "fields": {
+                "field_description": {
+                  "type": "string_long",
+                  "label": "Short Description",
+                  "required": true
+                },
+                "field_content": {
+                  "type": "text_long",
+                  "label": "Full Description",
+                  "required": false
+                },
+                "field_features": {
+                  "type": "text_long",
+                  "label": "Key Features",
+                  "required": false
+                },
+                "field_icon": {
+                  "type": "string",
+                  "label": "Icon Class",
+                  "required": false
+                },
+                "field_featured_image": {
+                  "type": "entity_reference",
+                  "label": "Service Image",
+                  "target_type": "media",
+                  "required": false
+                },
+                "field_category": {
+                  "type": "list_string",
+                  "label": "Category",
+                  "options": {
+                    "automation": "Automation",
+                    "integration": "Integration",
+                    "analytics": "Analytics",
+                    "consulting": "Consulting",
+                    "support": "Support",
+                    "custom": "Custom Development"
+                  },
+                  "required": false
+                },
+                "field_pricing_info": {
+                  "type": "string_long",
+                  "label": "Pricing Information",
+                  "required": false
+                },
+                "field_featured": {
+                  "type": "boolean",
+                  "label": "Featured Service",
+                  "required": false,
+                  "default_value": false
+                }
+              }
+            },
+            "project": {
+              "label": "Project",
+              "machine_name": "project",
+              "description": "Portfolio projects and case studies",
+              "fields": {
+                "field_description": {
+                  "type": "string_long",
+                  "label": "Project Summary",
+                  "required": true
+                },
+                "field_content": {
+                  "type": "text_long",
+                  "label": "Project Details",
+                  "required": false
+                },
+                "field_client_name": {
+                  "type": "string",
+                  "label": "Client Name",
+                  "required": false
+                },
+                "field_project_type": {
+                  "type": "list_string",
+                  "label": "Project Type",
+                  "options": {
+                    "web_development": "Web Development",
+                    "automation": "Automation",
+                    "integration": "Integration",
+                    "consulting": "Consulting",
+                    "design": "Design",
+                    "custom": "Custom Solution"
+                  },
+                  "required": false
+                },
+                "field_technologies": {
+                  "type": "string_long",
+                  "label": "Technologies Used",
+                  "required": false
+                },
+                "field_outcomes": {
+                  "type": "text_long",
+                  "label": "Results & Outcomes",
+                  "required": false
+                },
+                "field_featured_image": {
+                  "type": "entity_reference",
+                  "label": "Project Image",
+                  "target_type": "media",
+                  "required": false
+                },
+                "field_tags": {
+                  "type": "entity_reference",
+                  "label": "Tags",
+                  "target_type": "taxonomy_term",
+                  "target_bundle": "tags",
+                  "required": false,
+                  "cardinality": -1
+                },
+                "field_gallery": {
+                  "type": "entity_reference",
+                  "label": "Image Gallery",
+                  "target_type": "media",
+                  "required": false,
+                  "cardinality": -1
+                },
+                "field_testimonial": {
+                  "type": "entity_reference",
+                  "label": "Related Testimonial",
+                  "target_type": "node",
+                  "target_bundle": "testimonial",
+                  "required": false
+                },
+                "field_project_date": {
+                  "type": "datetime",
+                  "label": "Project Date",
+                  "required": false
+                },
+                "field_featured": {
+                  "type": "boolean",
+                  "label": "Featured Project",
+                  "required": false,
+                  "default_value": false
+                }
+              }
+            }
+          },
+          "taxonomy": {
+            "tags": {
+              "label": "Tags",
+              "machine_name": "tags",
+              "description": "General tags for blog posts and content categorization",
+              "terms": [
+                {
+                  "name": "Automation",
+                  "description": "Content related to workflow automation and process optimization"
+                },
+                {
+                  "name": "Artificial Intelligence",
+                  "description": "AI and machine learning topics"
+                },
+                {
+                  "name": "Integration",
+                  "description": "System integration and connectivity"
+                },
+                {
+                  "name": "Productivity",
+                  "description": "Tips and strategies for improving productivity"
+                },
+                {
+                  "name": "API",
+                  "description": "API development and integration guides"
+                },
+                {
+                  "name": "Best Practices",
+                  "description": "Industry best practices and recommendations"
+                },
+                {
+                  "name": "Case Studies",
+                  "description": "Customer success stories and use cases"
+                },
+                {
+                  "name": "Enterprise",
+                  "description": "Enterprise-level solutions and features"
+                },
+                {
+                  "name": "Tutorial",
+                  "description": "How-to guides and tutorials"
+                },
+                {
+                  "name": "Workflow",
+                  "description": "Workflow design and optimization"
+                }
+              ]
+            },
+            "press_topics": {
+              "label": "Press Topics",
+              "machine_name": "press_topics",
+              "description": "Topic categorization for press releases and media coverage",
+              "terms": [
+                {
+                  "name": "Product Updates",
+                  "description": "New features, releases, and product announcements"
+                },
+                {
+                  "name": "Company News",
+                  "description": "Company milestones, leadership, and organizational updates"
+                },
+                {
+                  "name": "Industry Insights",
+                  "description": "Market trends and industry analysis"
+                },
+                {
+                  "name": "Technology Innovation",
+                  "description": "Technological advancements and R&D"
+                },
+                {
+                  "name": "Customer Success",
+                  "description": "Customer achievements and success stories"
+                },
+                {
+                  "name": "Strategic Partnerships",
+                  "description": "Partnership announcements and collaborations"
+                },
+                {
+                  "name": "Funding & Growth",
+                  "description": "Investment news and company growth"
+                },
+                {
+                  "name": "Events & Conferences",
+                  "description": "Event participation and hosting"
+                },
+                {
+                  "name": "Awards & Recognition",
+                  "description": "Industry awards and accolades"
+                },
+                {
+                  "name": "Thought Leadership",
+                  "description": "Executive insights and opinion pieces"
+                }
+              ]
+            }
+          },
+          "content": {
+            "page": {
+              "home": {
+                "title": "Home",
+                "path": "/home",
+                "is_front": true,
+                "description": "Automate Your Workflow, Amplify Your Impact - Transform your business with intelligent automation",
+                "field_content": "...",
+                "field_banner_image": "./assets/banner-1.png",
+                "field_featured_image": "./assets/featured-1.png"
+              },
+              "about": {
+                "title": "About",
+                "path": "/about",
+                "description": "Learn more about NexusFlow and our mission to transform businesses",
+                "field_banner_image": "./assets/banner-2.png",
+                "field_featured_image": "./assets/featured-2.png"
+              },
+              "contact": {
+                "title": "Contact",
+                "path": "/contact",
+                "description": "Start Your Automation Journey - Get in touch with our team",
+                "field_banner_image": "./assets/banner-3.png",
+                "field_featured_image": "./assets/featured-3.png"
+              },
+              "features": {
+                "title": "Features",
+                "path": "/features",
+                "description": "Explore powerful features including lightning-fast integration and smart automation",
+                "field_banner_image": "./assets/banner-4.png",
+                "field_featured_image": "./assets/featured-4.png"
+              },
+              "integrations": {
+                "title": "Integrations",
+                "path": "/integrations",
+                "description": "Seamlessly connect with the tools your team already uses",
+                "field_banner_image": "./assets/banner-5.png",
+                "field_featured_image": "./assets/featured-5.png"
+              },
+              "pricing": {
+                "title": "Pricing",
+                "path": "/pricing",
+                "description": "Choose the perfect plan for your team's automation needs",
+                "field_banner_image": "./assets/banner-6.png",
+                "field_featured_image": "./assets/featured-6.png"
+              },
+              "api_documentation": {
+                "title": "API Documentation",
+                "path": "/api-documentation",
+                "description": "Complete API reference and integration guides for developers",
+                "field_banner_image": "./assets/banner-7.png",
+                "field_featured_image": "./assets/featured-7.png"
+              },
+              "changelog": {
+                "title": "Changelog",
+                "path": "/changelog",
+                "description": "Latest updates, improvements, and new features",
+                "field_banner_image": "./assets/banner-8.png",
+                "field_featured_image": "./assets/featured-8.png"
+              },
+              "about_us": {
+                "title": "About Us",
+                "path": "/about-us",
+                "description": "Our story, mission, and the team behind NexusFlow",
+                "field_banner_image": "./assets/banner-9.png",
+                "field_featured_image": "./assets/featured-9.png"
+              },
+              "careers": {
+                "title": "Careers",
+                "path": "/careers",
+                "description": "Join our team and help shape the future of automation",
+                "field_banner_image": "./assets/banner-1.png",
+                "field_featured_image": "./assets/featured-1.png"
+              },
+              "blog": {
+                "title": "Blog",
+                "path": "/blog",
+                "description": "Resources & Updates - Latest insights and automation best practices",
+                "field_banner_image": "./assets/banner-1.png",
+                "field_featured_image": "./assets/featured-1.png"
+              },
+              "services": {
+                "title": "Services",
+                "path": "/services",
+                "description": "Powerful Features for Modern Teams - Everything you need to automate workflows",
+                "field_content": "Discover our comprehensive suite of automation and integration services designed to transform your business operations.",
+                "field_banner_image": "./assets/banner-1.png",
+                "field_featured_image": "./assets/featured-1.png",
+                "view_blocks": ["services_listing"]
+              },
+              "projects": {
+                "title": "Projects",
+                "path": "/projects",
+                "description": "Intelligent automation solutions tailored for your business needs",
+                "field_content": "Explore our portfolio of successful automation projects and see how we've helped businesses streamline their operations.",
+                "field_banner_image": "./assets/banner-1.png",
+                "field_featured_image": "./assets/featured-1.png",
+                "view_blocks": ["projects_listing"]
+              },
+              "press_kit": {
+                "title": "Press Kit",
+                "path": "/press-kit",
+                "description": "Media resources, brand assets, and company information",
+                "field_content": "Access our latest press releases, company information, and media resources.",
+                "field_banner_image": "./assets/banner-1.png",
+                "field_featured_image": "./assets/featured-1.png",
+                "view_blocks": ["press_releases_listing"]
+              },
+              "privacy_policy": {
+                "title": "Privacy Policy",
+                "path": "/privacy-policy",
+                "description": "How we collect, use, and protect your data",
+                "field_banner_image": "./assets/banner-1.png",
+                "field_featured_image": "./assets/featured-1.png"
+              },
+              "terms_of_service": {
+                "title": "Terms of Service",
+                "path": "/terms-of-service",
+                "description": "Terms and conditions for using NexusFlow services",
+                "field_banner_image": "./assets/banner-1.png",
+                "field_featured_image": "./assets/featured-1.png"
+              }
+            },
+            "views": {
+              "services_listing": {
+                "label": "Services Listing",
+                "machine_name": "services_listing",
+                "description": "Displays all services in a grid layout",
+                "display_type": "block",
+                "filters": {
+                  "content_type": "service",
+                  "sort_by": "field_featured",
+                  "sort_order": "DESC"
+                },
+                "format": "grid",
+                "items_per_page": 12
+              },
+              "projects_listing": {
+                "label": "Projects Listing",
+                "machine_name": "projects_listing",
+                "description": "Displays portfolio projects with filters",
+                "display_type": "block",
+                "filters": {
+                  "content_type": "project",
+                  "sort_by": "field_project_date",
+                  "sort_order": "DESC"
+                },
+                "format": "grid",
+                "items_per_page": 9,
+                "exposed_filters": ["field_project_type", "field_featured"]
+              },
+              "press_releases_listing": {
+                "label": "Press Releases Listing",
+                "machine_name": "press_releases_listing",
+                "description": "Displays press releases chronologically",
+                "display_type": "block",
+                "filters": {
+                  "content_type": "press_release",
+                  "sort_by": "field_release_date",
+                  "sort_order": "DESC"
+                },
+                "format": "list",
+                "items_per_page": 10,
+                "exposed_filters": ["field_category", "field_topics"]
+              },
+              "featured_services": {
+                "label": "Featured Services Block",
+                "machine_name": "featured_services",
+                "description": "Shows featured services for homepage",
+                "display_type": "block",
+                "filters": {
+                  "content_type": "service",
+                  "field_featured": true,
+                  "sort_by": "created",
+                  "sort_order": "DESC"
+                },
+                "format": "grid",
+                "items_per_page": 3
+              },
+              "featured_projects": {
+                "label": "Featured Projects Block",
+                "machine_name": "featured_projects",
+                "description": "Shows featured projects for homepage",
+                "display_type": "block",
+                "filters": {
+                  "content_type": "project",
+                  "field_featured": true,
+                  "sort_by": "field_project_date",
+                  "sort_order": "DESC"
+                },
+                "format": "grid",
+                "items_per_page": 3
+              },
+              "testimonials_slider": {
+                "label": "Testimonials Slider",
+                "machine_name": "testimonials_slider",
+                "description": "Rotating testimonials display",
+                "display_type": "block",
+                "filters": {
+                  "content_type": "testimonial",
+                  "field_featured": true,
+                  "sort_by": "created",
+                  "sort_order": "DESC"
+                },
+                "format": "slider",
+                "items_per_page": 5
+              }
+            },
+            "service": {
+              "workflow_automation": {
+                "title": "Workflow Automation",
+                "path": "/services/workflow-automation",
+                "field_description": "Streamline your business processes with intelligent automation that saves time and reduces errors.",
+                "field_content": "Our workflow automation service helps you eliminate repetitive tasks, accelerate approvals, and ensure consistency across your operations. From simple task automation to complex multi-step workflows, we've got you covered.",
+                "field_features": "• Visual workflow builder\n• Pre-built automation templates\n• Multi-system integration\n• Real-time monitoring\n• Advanced error handling\n• Custom logic and conditions",
+                "field_icon": "icon-workflow",
+                "field_featured_image": "./assets/featured-1.png",
+                "field_category": "automation",
+                "field_featured": true
+              },
+              "system_integration": {
+                "title": "System Integration",
+                "path": "/services/system-integration",
+                "field_description": "Connect all your tools and platforms seamlessly for unified data flow and enhanced productivity.",
+                "field_content": "Break down data silos with our comprehensive integration solutions. We connect your CRM, ERP, marketing tools, and custom applications to create a unified ecosystem where data flows freely and accurately.",
+                "field_features": "• 500+ pre-built connectors\n• API-first architecture\n• Real-time data sync\n• Custom integration development\n• Data transformation tools\n• Secure authentication",
+                "field_icon": "icon-integration",
+                "field_featured_image": "./assets/featured-1.png",
+                "field_category": "integration",
+                "field_featured": true
+              },
+              "analytics_reporting": {
+                "title": "Analytics & Reporting",
+                "path": "/services/analytics-reporting",
+                "field_description": "Turn your data into actionable insights with powerful analytics and automated reporting.",
+                "field_content": "Make data-driven decisions with our advanced analytics platform. Get real-time dashboards, automated reports, and predictive insights that help you stay ahead of the curve.",
+                "field_features": "• Real-time dashboards\n• Automated report generation\n• Custom metrics and KPIs\n• Predictive analytics\n• Data visualization\n• Export to any format",
+                "field_icon": "icon-analytics",
+                "field_featured_image": "./assets/featured-1.png",
+                "field_category": "analytics",
+                "field_featured": true
+              }
+            },
+            "project": {
+              "techcorp_transformation": {
+                "title": "TechCorp Digital Transformation",
+                "path": "/projects/techcorp-digital-transformation",
+                "field_description": "Complete automation overhaul reducing manual processes by 75% and saving 200+ hours monthly.",
+                "field_content": "TechCorp, a mid-size manufacturing company, struggled with disconnected systems and manual data entry across departments. We implemented a comprehensive automation solution that connected their ERP, CRM, and inventory systems, automating order processing, inventory management, and customer communications.",
+                "field_client_name": "TechCorp Manufacturing",
+                "field_project_type": "automation",
+                "field_technologies": "NexusFlow Platform, Salesforce, SAP, Custom APIs",
+                "field_outcomes": "• 75% reduction in manual processes\n• 200+ hours saved monthly\n• 99.8% data accuracy\n• 40% faster order fulfillment\n• $150K annual cost savings\n• ROI achieved in 6 months",
+                "field_featured_image": "./assets/featured-1.png",
+                "field_project_date": "2025-09-15T00:00:00",
+                "field_featured": true
+              },
+              "retailpro_integration": {
+                "title": "RetailPro Omnichannel Integration",
+                "path": "/projects/retailpro-omnichannel-integration",
+                "field_description": "Unified e-commerce, POS, and warehouse systems for seamless omnichannel retail experience.",
+                "field_content": "RetailPro needed to unify their online store, physical retail locations, and warehouse operations. We built a real-time integration platform that synchronized inventory, orders, and customer data across all channels.",
+                "field_client_name": "RetailPro",
+                "field_project_type": "integration",
+                "field_technologies": "NexusFlow Platform, Shopify, Square POS, NetSuite",
+                "field_outcomes": "• Real-time inventory sync across 50+ locations\n• 95% reduction in stock discrepancies\n• Unified customer profiles\n• 30% increase in customer satisfaction\n• Seamless buy-online-pickup-in-store",
+                "field_featured_image": "./assets/featured-1.png",
+                "field_project_date": "2025-11-20T00:00:00",
+                "field_featured": true
+              },
+              "finserve_compliance": {
+                "title": "FinServe Compliance Automation",
+                "path": "/projects/finserve-compliance-automation",
+                "field_description": "Automated regulatory reporting and compliance workflows for financial services provider.",
+                "field_content": "FinServe faced challenges with manual compliance reporting and audit preparation. We automated their entire compliance workflow, from data collection to report generation and submission.",
+                "field_client_name": "FinServe Solutions",
+                "field_project_type": "automation",
+                "field_technologies": "NexusFlow Platform, Custom Compliance APIs, Document Management",
+                "field_outcomes": "• 90% faster report generation\n• Zero compliance violations\n• Automated audit trails\n• 80% reduction in compliance team workload\n• Real-time risk monitoring",
+                "field_featured_image": "./assets/featured-1.png",
+                "field_project_date": "2026-01-10T00:00:00",
+                "field_featured": false
+              }
+            },
+            "testimonial": {
+              "testimonial_sarah": {
+                "title": "Sarah Johnson - Tech Innovators",
+                "path": "/testimonials/sarah-johnson",
+                "field_testimonial_text": "NexusFlow transformed how we handle project workflows. What used to take hours now happens automatically. Our team productivity increased by 40% in just three months.",
+                "field_author_name": "Sarah Johnson",
+                "field_author_title": "VP of Operations",
+                "field_author_company": "Tech Innovators Inc.",
+                "field_author_photo": "./assets/featured-1.png",
+                "field_rating": 5,
+                "field_featured": true
+              },
+              "testimonial_michael": {
+                "title": "Michael Chen - Digital Solutions",
+                "path": "/testimonials/michael-chen",
+                "field_testimonial_text": "The automation capabilities are incredible. We've streamlined our entire approval process and eliminated bottlenecks. Best investment we've made this year.",
+                "field_author_name": "Michael Chen",
+                "field_author_title": "Director of Engineering",
+                "field_author_company": "Digital Solutions Group",
+                "field_author_photo": "./assets/featured-1.png",
+                "field_rating": 5,
+                "field_featured": true
+              },
+              "testimonial_emily": {
+                "title": "Emily Rodriguez - StartupHub",
+                "path": "/testimonials/emily-rodriguez",
+                "field_testimonial_text": "As a growing startup, we needed tools that could scale with us. NexusFlow delivered exactly that. The intuitive interface means our team was up and running in days, not weeks.",
+                "field_author_name": "Emily Rodriguez",
+                "field_author_title": "CEO & Founder",
+                "field_author_company": "StartupHub",
+                "field_author_photo": "./assets/featured-1.png",
+                "field_rating": 5,
+                "field_featured": false
+              },
+              "testimonial_david": {
+                "title": "David Park - Enterprise Systems",
+                "path": "/testimonials/david-park",
+                "field_testimonial_text": "We've tried multiple automation platforms, but NexusFlow stands out for its reliability and robust feature set. The ROI has been exceptional.",
+                "field_author_name": "David Park",
+                "field_author_title": "CTO",
+                "field_author_company": "Enterprise Systems Corp",
+                "field_author_photo": "./assets/featured-1.png",
+                "field_rating": 4,
+                "field_featured": false
+              }
+            },
+            "press_release": {
+              "release_ai_integration": {
+                "title": "NexusFlow Launches Revolutionary AI-Powered Automation Engine",
+                "path": "/press/ai-automation-engine-launch",
+                "field_description": "NexusFlow announces the launch of its cutting-edge AI automation engine, transforming how businesses handle complex workflows with intelligent decision-making capabilities.",
+                "field_content": "FOR IMMEDIATE RELEASE\n\nSan Francisco, CA - February 24, 2026 - NexusFlow, the leading enterprise automation platform, today announced the launch of its revolutionary AI-Powered Automation Engine. This groundbreaking technology combines advanced machine learning algorithms with intuitive workflow automation, enabling businesses to automate complex processes that previously required human intervention.\n\nThe new AI engine introduces intelligent decision-making capabilities that can analyze context, predict outcomes, and adapt workflows in real-time. Early adopters have reported up to 60% reduction in manual processing time and significant improvements in accuracy.\n\n'This represents a fundamental shift in how businesses approach automation,' said Jennifer Martinez, CEO of NexusFlow. 'Our AI engine doesn't just follow rules—it learns, adapts, and makes intelligent decisions that drive real business value.'\n\nKey features include:\n- Natural language processing for workflow creation\n- Predictive analytics for process optimization\n- Adaptive learning from historical data\n- Seamless integration with existing systems\n\nThe AI-Powered Automation Engine is now available to all NexusFlow Enterprise customers, with pilot programs launching for select Business tier clients in Q2 2026.\n\nAbout NexusFlow:\nNexusFlow is a leading provider of intelligent automation solutions, helping businesses worldwide transform their operations through cutting-edge technology. Founded in 2020, NexusFlow serves over 5,000 organizations across 50 countries.",
+                "field_release_date": "2026-02-24T09:00:00",
+                "field_category": "product_launch",
+                "field_featured_image": "./assets/featured-1.png",
+                "field_contact_name": "Sarah Williams",
+                "field_contact_email": "press@nexusflow.com",
+                "field_contact_phone": "+1 (415) 555-0123",
+                "field_topics": ["Funding & Growth", "Company News"],
+                "field_featured": true
+              },
+              "release_series_b": {
+                "title": "NexusFlow Raises $75M Series B to Accelerate Global Expansion",
+                "path": "/press/series-b-funding-75m",
+                "field_description": "NexusFlow secures $75 million in Series B funding led by Sequoia Capital to expand its automation platform globally and accelerate product development.",
+                "field_content": "FOR IMMEDIATE RELEASE\n\nSan Francisco, CA - January 15, 2026 - NexusFlow today announced it has raised $75 million in Series B funding, led by Sequoia Capital with participation from existing investors Accel and Index Ventures. This brings the company's total funding to $110 million since its founding in 2020.\n\nThe funding will fuel NexusFlow's global expansion, particularly in the European and Asia-Pacific markets, and accelerate development of its next-generation automation platform. The company also plans to triple its workforce over the next 18 months, with key hires in engineering, sales, and customer success.\n\n'The market response to NexusFlow has been extraordinary,' said Jennifer Martinez, CEO and Co-founder. 'This investment validates our vision of making enterprise-grade automation accessible to businesses of all sizes. We're just getting started.'\n\nNexusFlow has experienced 300% year-over-year growth, with customers ranging from fast-growing startups to Fortune 500 enterprises. The platform now processes over 100 million automated workflows monthly.\n\n'NexusFlow is redefining the automation landscape,' said Michael Chang, Partner at Sequoia Capital. 'Their unique combination of power and simplicity is exactly what modern businesses need to stay competitive.'",
+                "field_release_date": "2026-01-15T08:00:00",
+                "field_category": "funding",
+                "field_featured_image": "./assets/featured-1.png",
+                "field_contact_name": "Sarah Williams",
+                "field_contact_email": "press@nexusflow.com",
+                "field_contact_phone": "+1 (415) 555-0123",
+                "field_featured": true
+              },
+              "release_enterprise_partnership": {
+                "title": "NexusFlow Partners with Salesforce to Deliver Integrated Automation Solutions",
+                "path": "/press/salesforce-partnership",
+                "field_description": "Strategic partnership brings NexusFlow's automation capabilities natively into the Salesforce ecosystem, enabling seamless workflow automation for millions of users.",
+                "field_content": "FOR IMMEDIATE RELEASE\n\nSan Francisco, CA - December 10, 2025 - NexusFlow and Salesforce today announced a strategic partnership to deliver integrated automation solutions for enterprise customers. This collaboration brings NexusFlow's powerful automation engine natively into the Salesforce platform, enabling users to automate complex business processes without leaving their CRM environment.\n\nThe integration will be available through Salesforce AppExchange in Q1 2026, offering deep connectivity with Sales Cloud, Service Cloud, and Marketing Cloud. Customers will benefit from pre-built automation templates, drag-and-drop workflow builders, and real-time synchronization.\n\n'This partnership represents a significant milestone for both companies,' said Jennifer Martinez, CEO of NexusFlow. 'By bringing our automation capabilities into Salesforce, we're empowering millions of users to work smarter and faster.'\n\nJoint customers will gain access to exclusive features including bi-directional data sync, unified reporting dashboards, and intelligent workflow recommendations powered by both platforms' AI capabilities.",
+                "field_topics": ["Strategic Partnerships", "Technology Innovation"],
+                "field_release_date": "2025-12-10T10:00:00",
+                "field_category": "partnership",
+                "field_featured_image": "./assets/featured-1.png",
+                "field_contact_name": "Sarah Williams",
+                "field_contact_email": "press@nexusflow.com",
+                "field_contact_phone": "+1 (415) 555-0123",
+                "field_featured": false
+              }
+            }
+          },
+
+          "menus": {
+            "main": {
+              "title": "Main navigation",
+              "machine_name": "main",
+              "items": ["Home", "Services", "Solutions", "About", "Contact"]
+            },
+            "footer_primary_menu": {
+              "title": "Footer Primary Menu",
+              "machine_name": "footer_primary_menu",
+              "items": ["About Us", "Careers", "Blog", "Press Kit", "Contact"]
+            },
+            "footer_secondary_menu": {
+              "title": "Footer Secondary Menu",
+              "machine_name": "footer_secondary_menu",
+              "items": ["Features", "Integrations", "Pricing", "API Documentation", "Changelog"]
+            },
+            "footer": {
+              "title": "Footer",
+              "machine_name": "footer",
+              "items": ["Privacy Policy", "Terms of Service"]
+            },
+            "social_menu": {
+              "title": "Social Menu",
+              "machine_name": "social_menu",
+              "items": ["Facebook", "Twitter", "LinkedIn", "Instagram"]
+            }
+          }
+        }
+      }
+    }
+  }
+}

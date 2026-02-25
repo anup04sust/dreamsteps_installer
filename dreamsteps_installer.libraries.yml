@@ -1,0 +1,16 @@
+installation-wizard:
+  css:
+    theme:
+      https://fonts.googleapis.com/css2?family=Michroma&display=swap: { type: external, preload: true }
+      css/installation-wizard.css: {}
+  js:
+    js/installation-wizard.js: {}
+  dependencies:
+    - core/drupal
+    - core/drupal.ajax
+
+clipboard-copy:
+  js:
+    js/clipboard-copy.js: {}
+  dependencies:
+    - core/drupal

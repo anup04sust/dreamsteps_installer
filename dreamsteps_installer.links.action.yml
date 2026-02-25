@@ -1,0 +1,7 @@
+# Action links for dreamSteps Installer module.
+
+dreamsteps_installer.launch_wizard:
+  route_name: dreamsteps_installer.installation_wizard
+  title: 'Launch Installation Wizard'
+  appears_on:
+    - system.themes_page

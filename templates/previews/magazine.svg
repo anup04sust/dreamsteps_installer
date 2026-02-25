@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300">
+  <!-- Background -->
+  <rect width="400" height="300" fill="#ffffff"/>
+
+  <!-- Header Bar -->
+  <rect width="400" height="50" fill="#1a1a1a"/>
+  <text x="20" y="28" font-family="Arial, sans-serif" font-size="20" fill="#ffffff" font-weight="bold">MAGAZINE</text>
+  <text x="20" y="42" font-family="Arial, sans-serif" font-size="10" fill="#999">Digital Edition</text>
+  <text x="300" y="30" font-family="Arial, sans-serif" font-size="12" fill="#ffffff">Culture</text>
+  <text x="350" y="30" font-family="Arial, sans-serif" font-size="12" fill="#ffffff">Lifestyle</text>
+
+  <!-- Main Feature -->
+  <rect x="20" y="65" width="240" height="160" fill="#2c3e50"/>
+  <text x="30" y="140" font-family="Arial, sans-serif" font-size="22" fill="#ffffff" font-weight="bold">Cover Story</text>
+  <text x="30" y="165" font-family="Arial, sans-serif" font-size="14" fill="#ecf0f1">The Future of Design</text>
+  <text x="30" y="205" font-family="Arial, sans-serif" font-size="11" fill="#95a5a6">• Feature Article</text>
+
+  <!-- Sidebar Articles -->
+  <rect x="275" y="65" width="105" height="70" fill="#34495e"/>
+  <text x="285" y="108" font-family="Arial, sans-serif" font-size="12" fill="#ffffff" font-weight="bold">Latest Article</text>
+  <text x="285" y="123" font-family="Arial, sans-serif" font-size="9" fill="#bdc3c7">Category</text>
+
+  <rect x="275" y="145" width="105" height="40" fill="#ecf0f1"/>
+  <text x="285" y="165" font-family="Arial, sans-serif" font-size="11" fill="#333" font-weight="bold">Trending</text>
+  <text x="285" y="177" font-family="Arial, sans-serif" font-size="8" fill="#666">Popular topic</text>
+
+  <rect x="275" y="195" width="105" height="30" fill="#ecf0f1"/>
+  <text x="285" y="213" font-family="Arial, sans-serif" font-size="10" fill="#333">Brief News</text>
+
+  <!-- Bottom Section -->
+  <rect x="20" y="240" width="360" height="45" fill="#f8f9fa"/>
+  <text x="30" y="260" font-family="Arial, sans-serif" font-size="10" fill="#666">SECTIONS:</text>
+  <text x="100" y="260" font-family="Arial, sans-serif" font-size="10" fill="#3498db">Tech</text>
+  <text x="140" y="260" font-family="Arial, sans-serif" font-size="10" fill="#3498db">Arts</text>
+  <text x="175" y="260" font-family="Arial, sans-serif" font-size="10" fill="#3498db">Culture</text>
+  <text x="230" y="260" font-family="Arial, sans-serif" font-size="10" fill="#3498db">Opinion</text>
+  <text x="290" y="260" font-family="Arial, sans-serif" font-size="10" fill="#3498db">Travel</text>
+</svg>

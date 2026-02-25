@@ -1,0 +1,47 @@
+dreamsteps_installer.installation_wizard:
+  path: '/admin/appearance/dreamsteps/install-wizard'
+  defaults:
+    _controller: '\Drupal\dreamsteps_installer\Controller\InstallerController::start'
+    _title: 'dreamSteps Installation Wizard'
+  requirements:
+    _permission: 'administer themes'
+
+dreamsteps_installer.installation_step_template_selection:
+  path: '/admin/appearance/dreamsteps/install-wizard/templating'
+  defaults:
+    _form: '\Drupal\dreamsteps_installer\Form\TemplateSelectionForm'
+    _title: 'Step 1: Template Selection'
+  requirements:
+    _permission: 'administer themes'
+
+dreamsteps_installer.installation_step_content_creation:
+  path: '/admin/appearance/dreamsteps/install-wizard/content-creation'
+  defaults:
+    _form: '\Drupal\dreamsteps_installer\Form\ContentCreationForm'
+    _title: 'Step 2: Pages, Menus & Blocks'
+  requirements:
+    _permission: 'administer themes'
+
+dreamsteps_installer.installation_step_media_import:
+  path: '/admin/appearance/dreamsteps/install-wizard/media-import'
+  defaults:
+    _form: '\Drupal\dreamsteps_installer\Form\MediaImportForm'
+    _title: 'Step 3: Media Import'
+  requirements:
+    _permission: 'administer themes'
+
+dreamsteps_installer.installation_step_layout_configuration:
+  path: '/admin/appearance/dreamsteps/install-wizard/layout-configuration'
+  defaults:
+    _form: '\Drupal\dreamsteps_installer\Form\LayoutConfigurationForm'
+    _title: 'Step 4: Layout & Typography'
+  requirements:
+    _permission: 'administer themes'
+
+dreamsteps_installer.installation_step_review_install:
+  path: '/admin/appearance/dreamsteps/install-wizard/review-install'
+  defaults:
+    _form: '\Drupal\dreamsteps_installer\Form\ReviewInstallForm'
+    _title: 'Step 5: Review & Install'
+  requirements:
+    _permission: 'administer themes'

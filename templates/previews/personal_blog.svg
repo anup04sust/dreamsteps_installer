@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300">
+  <!-- Background -->
+  <rect width="400" height="300" fill="#f8f9fa"/>
+
+  <!-- Header -->
+  <rect width="400" height="60" fill="#ffffff"/>
+  <text x="20" y="35" font-family="Arial, sans-serif" font-size="24" fill="#333" font-weight="bold">My Personal Blog</text>
+
+  <!-- Navigation -->
+  <text x="280" y="35" font-family="Arial, sans-serif" font-size="14" fill="#666">Home</text>
+  <text x="330" y="35" font-family="Arial, sans-serif" font-size="14" fill="#666">About</text>
+
+  <!-- Featured Post -->
+  <rect x="20" y="80" width="360" height="140" fill="#ffffff" rx="4"/>
+  <rect x="30" y="90" width="160" height="100" fill="#e9ecef" rx="2"/>
+  <text x="210" y="110" font-family="Arial, sans-serif" font-size="18" fill="#333" font-weight="bold">Featured Article Title</text>
+  <text x="210" y="135" font-family="Arial, sans-serif" font-size="12" fill="#666">Lorem ipsum dolor sit amet consectetur</text>
+  <text x="210" y="150" font-family="Arial, sans-serif" font-size="12" fill="#666">adipiscing elit. Personal thoughts and</text>
+  <text x="210" y="165" font-family="Arial, sans-serif" font-size="12" fill="#666">stories from everyday life...</text>
+  <text x="210" y="190" font-family="Arial, sans-serif" font-size="11" fill="#999">Read More →</text>
+
+  <!-- Sidebar Posts -->
+  <rect x="20" y="235" width="110" height="50" fill="#ffffff" rx="4"/>
+  <text x="30" y="255" font-family="Arial, sans-serif" font-size="12" fill="#333" font-weight="bold">Recent Post</text>
+  <text x="30" y="270" font-family="Arial, sans-serif" font-size="10" fill="#666">Short excerpt...</text>
+
+  <rect x="145" y="235" width="110" height="50" fill="#ffffff" rx="4"/>
+  <text x="155" y="255" font-family="Arial, sans-serif" font-size="12" fill="#333" font-weight="bold">Recent Post</text>
+  <text x="155" y="270" font-family="Arial, sans-serif" font-size="10" fill="#666">Short excerpt...</text>
+
+  <rect x="270" y="235" width="110" height="50" fill="#ffffff" rx="4"/>
+  <text x="280" y="255" font-family="Arial, sans-serif" font-size="12" fill="#333" font-weight="bold">Recent Post</text>
+  <text x="280" y="270" font-family="Arial, sans-serif" font-size="10" fill="#666">Short excerpt...</text>
+</svg>

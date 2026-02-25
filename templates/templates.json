@@ -1,0 +1,155 @@
+{
+  "categories": {
+    "none": {
+      "label": "None (Base Theme)",
+      "description": "Start with the default dreamSteps theme styling without any pre-designed template",
+      "templates": {
+        "base_theme": {
+          "label": "Base Theme (NEXUSFLOW)",
+          "description": "Empowering businesses with intelligent automation solutions. Transform your workflow and unlock unprecedented productivity.",
+          "preview": "/modules/custom/dreamsteps_installer/templates/previews/dreamstep-default.svg",
+          "features": [
+            "Clean base styling",
+            "Responsive layout",
+            "Base CSS utilities",
+            "Standard Drupal regions"
+          ],
+          "required_modules": [
+            "node",
+            "block",
+            "menu_ui",
+            "path",
+            "field",
+            "text"
+          ],
+          "menus": {
+            "main": {
+              "title": "Main navigation",
+              "machine_name": "main",
+              "items": ["Home", "Services", "Solutions", "About", "Contact"]
+            },
+            "footer_primary_menu": {
+              "title": "Footer Primary Menu",
+              "machine_name": "footer_primary_menu",
+              "items": ["About Us", "Careers", "Blog", "Press Kit", "Contact"]
+            },
+            "footer_secondary_menu": {
+              "title": "Footer Secondary Menu",
+              "machine_name": "footer_secondary_menu",
+              "items": ["Features", "Integrations", "Pricing", "API Documentation", "Changelog"]
+            },
+            "footer": {
+              "title": "Footer",
+              "machine_name": "footer",
+              "items": ["Privacy Policy", "Terms of Service"]
+            },
+            "social_menu": {
+              "title": "Social Menu",
+              "machine_name": "social_menu",
+              "items": ["Facebook", "Twitter", "LinkedIn", "Instagram"]
+            }
+          },
+          "pages": {
+            "home": {
+              "title": "Home",
+              "path": "/home",
+              "type": "page",
+              "is_front": true,
+              "description": "Automate Your Workflow, Amplify Your Impact - Transform your business with intelligent automation"
+            },
+            "services": {
+              "title": "Services",
+              "path": "/services",
+              "type": "page",
+              "description": "Powerful Features for Modern Teams - Everything you need to automate workflows"
+            },
+            "solutions": {
+              "title": "Solutions",
+              "path": "/solutions",
+              "type": "page",
+              "description": "Intelligent automation solutions tailored for your business needs"
+            },
+            "about": {
+              "title": "About",
+              "path": "/about",
+              "type": "page",
+              "description": "Learn more about NexusFlow and our mission to transform businesses"
+            },
+            "contact": {
+              "title": "Contact",
+              "path": "/contact",
+              "type": "page",
+              "description": "Start Your Automation Journey - Get in touch with our team"
+            },
+            "features": {
+              "title": "Features",
+              "path": "/features",
+              "type": "page",
+              "description": "Explore powerful features including lightning-fast integration and smart automation"
+            },
+            "integrations": {
+              "title": "Integrations",
+              "path": "/integrations",
+              "type": "page",
+              "description": "Seamlessly connect with the tools your team already uses"
+            },
+            "pricing": {
+              "title": "Pricing",
+              "path": "/pricing",
+              "type": "page",
+              "description": "Choose the perfect plan for your team's automation needs"
+            },
+            "api_documentation": {
+              "title": "API Documentation",
+              "path": "/api-documentation",
+              "type": "page",
+              "description": "Complete API reference and integration guides for developers"
+            },
+            "changelog": {
+              "title": "Changelog",
+              "path": "/changelog",
+              "type": "page",
+              "description": "Latest updates, improvements, and new features"
+            },
+            "about_us": {
+              "title": "About Us",
+              "path": "/about-us",
+              "type": "page",
+              "description": "Our story, mission, and the team behind NexusFlow"
+            },
+            "careers": {
+              "title": "Careers",
+              "path": "/careers",
+              "type": "page",
+              "description": "Join our team and help shape the future of automation"
+            },
+            "blog": {
+              "title": "Blog",
+              "path": "/blog",
+              "type": "page",
+              "description": "Resources & Updates - Latest insights and automation best practices"
+            },
+            "press_kit": {
+              "title": "Press Kit",
+              "path": "/press-kit",
+              "type": "page",
+              "description": "Media resources, brand assets, and company information"
+            },
+            "privacy_policy": {
+              "title": "Privacy Policy",
+              "path": "/privacy-policy",
+              "type": "page",
+              "description": "How we collect, use, and protect your data"
+            },
+            "terms_of_service": {
+              "title": "Terms of Service",
+              "path": "/terms-of-service",
+              "type": "page",
+              "description": "Terms and conditions for using NexusFlow services"
+            }
+          }
+        }
+      }
+    }
+  }
+}

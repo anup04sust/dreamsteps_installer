@@ -1,0 +1,7 @@
+name: 'dreamSteps Installer'
+description: 'Provides installation wizard functionality for the dreamSteps theme.'
+type: module
+core_version_requirement: ^11
+package: 'dreamSteps'
+dependencies:
+  - drupal:system
